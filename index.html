@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Innovation Solutions SAC — ERP Educativo Inteligente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { accent: '#c6f91f', dark: '#05080A' },
+                    fontFamily: { sans: ['Geist','Inter','sans-serif'], mono: ['Geist Mono','monospace'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { overflow: hidden; height: 100%; background: #05080A; }
+
+        .slide {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transform: translateY(40px) scale(0.97);
+            transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+            pointer-events: none; padding: 2rem;
+        }
+        .slide.active {
+            opacity: 1; transform: translateY(0) scale(1);
+            pointer-events: auto; z-index: 10;
+        }
+        .slide.prev {
+            opacity: 0; transform: translateY(-40px) scale(0.97);
+        }
+
+        .slide-bg {
+            position: absolute; inset: 0;
+            background-size: cover; background-position: center;
+            opacity: 0.12; filter: blur(2px) saturate(0.6);
+            transition: opacity 0.7s ease;
+            pointer-events: none;
+        }
+        .slide.active .slide-bg { opacity: 0.15; }
+
+        .slide-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, #05080A 0%, rgba(5,8,10,0.7) 50%, #05080A 100%);
+            pointer-events: none;
+        }
+        .slide.active .slide-overlay { pointer-events: none; }
+
+        .slide-content {
+            position: relative; z-index: 2; width: 100%;
+        }
+
+        .reveal-up {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1);
+        }
+        .slide.active .reveal-up { opacity: 1; transform: translateY(0); }
+        .slide.active .reveal-up.d1 { transition-delay: 0.15s; }
+        .slide.active .reveal-up.d2 { transition-delay: 0.3s; }
+        .slide.active .reveal-up.d3 { transition-delay: 0.45s; }
+        .slide.active .reveal-up.d4 { transition-delay: 0.6s; }
+        .slide.active .reveal-up.d5 { transition-delay: 0.75s; }
+        .slide.active .reveal-up.d6 { transition-delay: 0.9s; }
+        .slide.active .reveal-up.d7 { transition-delay: 1.05s; }
+
+        .glass-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 12px;
+            backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255,255,255,0.05);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+            border-color: rgba(255,255,255,0.12);
+        }
+
+        .accent-glow {
+            text-shadow: 0 0 40px rgba(198,249,31,0.3), 0 0 80px rgba(198,249,31,0.1);
+        }
+
+        .progress-bar {
+            transition: width 0.6s cubic-bezier(0.16,1,0.3,1);
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-anim { animation: float 6s ease-in-out infinite; }
+        .float-anim-delay { animation: float 6s ease-in-out 2s infinite; }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 0.4; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+        .pulse-ring::before {
+            content: ''; position: absolute; inset: -8px;
+            border: 2px solid #c6f91f; border-radius: 50%;
+            animation: pulse-ring 2s ease-out infinite;
+        }
+
+        @keyframes beam-drop {
+            0% { transform: translateY(-100%); opacity: 0; }
+            10% { opacity: 0.8; }
+            85% { transform: translateY(100%); opacity: 0.8; }
+            86%, 100% { opacity: 0; }
+        }
+
+        .bg-beam {
+            position: absolute; width: 1px; height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(198,249,31,0.4), transparent);
+            animation: beam-drop 7s cubic-bezier(0.45,0,0.55,1) infinite;
+        }
+
+        .mockup-shadow {
+            box-shadow: 0 40px 80px -20px rgba(0,0,0,0.7), 0 0 60px -10px rgba(198,249,31,0.08);
+        }
+
+        .cta-btn {
+            position: relative; overflow: hidden;
+            background: #c6f91f; color: #000; font-weight: 600;
+            padding: 14px 32px; border-radius: 8px; border: none;
+            cursor: pointer; font-size: 14px; letter-spacing: -0.01em;
+            transition: all 0.3s ease;
+        }
+        .cta-btn:hover {
+            box-shadow: 0 0 30px rgba(198,249,31,0.3);
+            transform: translateY(-2px);
+        }
+        .cta-btn::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: translateX(-100%); transition: transform 0.5s ease;
+        }
+        .cta-btn:hover::after { transform: translateX(100%); }
+
+        .icon-box {
+            width: 48px; height: 48px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(198,249,31,0.08); border: 1px solid rgba(198,249,31,0.15);
+            flex-shrink: 0;
+        }
+
+        .counter { display: inline-block; }
+
+        @keyframes grain {
+            0%, 100% { transform: translate(0,0) }
+            10% { transform: translate(-5%,-10%) }
+            30% { transform: translate(3%,-15%) }
+            50% { transform: translate(12%,9%) }
+            70% { transform: translate(9%,4%) }
+            90% { transform: translate(-1%,7%) }
+        }
+
+        .noise-overlay::before {
+            content: ''; position: fixed; inset: -50%;
+            width: 200%; height: 200%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.015; pointer-events: none; z-index: 9999;
+            animation: grain 8s steps(10) infinite;
+        }
+
+        .nav-arrow {
+            width: 40px; height: 40px; border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.3s ease; color: rgba(255,255,255,0.5);
+            flex-shrink: 0;
+        }
+        .nav-arrow:hover {
+            background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2);
+            color: #c6f91f;
+        }
+        .nav-arrow:disabled { opacity: 0.2; cursor: not-allowed; }
+        .nav-arrow:disabled:hover { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); }
+
+        .tag {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 4px 12px; border-radius: 100px; font-size: 11px;
+            font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em;
+            background: rgba(198,249,31,0.08); color: #c6f91f;
+            border: 1px solid rgba(198,249,31,0.15);
+        }
+
+        .separator {
+            height: 1px; width: 60px;
+            background: linear-gradient(to right, #c6f91f, transparent);
+        }
+
+        /* Step Navigation */
+        .step-nav {
+            display: flex; align-items: center; gap: 6px;
+        }
+        .step-nav .step {
+            width: 32px; height: 3px; border-radius: 2px;
+            background: rgba(255,255,255,0.15); border: none; cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+            position: relative;
+            flex-shrink: 0;
+        }
+        .step-nav .step.active {
+            background: #c6f91f;
+            width: 40px;
+            box-shadow: 0 0 12px rgba(198,249,31,0.3);
+        }
+        .step-nav .step.done {
+            background: rgba(198,249,31,0.4);
+        }
+        .step-nav .step:hover:not(.active) {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Fullscreen image viewer */
+        .fullscreen-viewer {
+            position: fixed; inset: 0; z-index: 100;
+            background: rgba(5, 8, 10, 0.95);
+            backdrop-filter: blur(20px);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .fullscreen-viewer.active {
+            opacity: 1; pointer-events: auto;
+        }
+        .fullscreen-viewer img {
+            max-width: 90vw; max-height: 85vh;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.8);
+        }
+        .fullscreen-viewer .close-btn {
+            position: absolute; top: 20px; right: 20px;
+            width: 44px; height: 44px; border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.05);
+            color: white; display: flex; align-items: center;
+            justify-content: center; cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .fullscreen-viewer .close-btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: #c6f91f; color: #c6f91f;
+        }
+
+        /* Video container */
+        .video-wrapper {
+            position: relative; border-radius: 12px; overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 30px 60px -15px rgba(0,0,0,0.6);
+        }
+        .video-wrapper video { width: 100%; display: block; }
+
+        @keyframes border-glow {
+            0%, 100% { border-color: rgba(198,249,31,0.15); }
+            50% { border-color: rgba(198,249,31,0.4); }
+        }
+        .video-wrapper { animation: border-glow 3s ease-in-out infinite; }
+
+        /* Section label in header */
+        .section-label {
+            font-size: 11px; color: rgba(255,255,255,0.3);
+            font-family: 'Geist Mono', monospace;
+            letter-spacing: 0.05em;
+            transition: opacity 0.4s ease;
+        }
+
+        /* Background click hint */
+        .bg-click-hint {
+            position: absolute; bottom: 16px; right: 16px;
+            z-index: 5; pointer-events: auto; cursor: pointer;
+            width: 36px; height: 36px; border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.4);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.4s ease;
+            color: rgba(255,255,255,0.4);
+        }
+        .slide.active .bg-click-hint { opacity: 0.6; }
+        .slide.active .bg-click-hint:hover { opacity: 1; background: rgba(198,249,31,0.1); border-color: rgba(198,249,31,0.3); color: #c6f91f; }
+
+        /* Side step labels (minimal on hover) */
+        .step .step-label {
+            position: absolute; bottom: calc(100% + 8px);
+            left: 50%; transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: 9px; font-family: 'Geist Mono', monospace;
+            color: rgba(255,255,255,0.3);
+            opacity: 0; transition: opacity 0.3s ease;
+            pointer-events: none;
+            background: rgba(5,8,10,0.8); padding: 2px 8px;
+            border-radius: 4px; border: 1px solid rgba(255,255,255,0.05);
+        }
+        .step:hover .step-label { opacity: 1; }
+
+        @media (max-width: 768px) {
+            .slide { padding: 1.25rem; }
+            .desktop-grid { grid-template-columns: 1fr !important; }
+            .hide-mobile { display: none !important; }
+            .step-nav { gap: 4px; }
+            .step-nav .step { width: 24px; }
+            .step-nav .step.active { width: 32px; }
+        }
+    </style>
+</head>
+<body class="font-sans text-white noise-overlay">
+
+    <!-- Background decorative elements -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-0 left-1/4 w-[600px] h-[600px] bg-accent/[0.02] rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-accent/[0.015] rounded-full blur-[100px]"></div>
+        <div class="bg-beam" style="left:15%; animation-delay:0s;"></div>
+        <div class="bg-beam" style="left:85%; animation-delay:3.5s;"></div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="fixed top-0 left-0 right-0 h-[2px] z-50 bg-white/5">
+        <div id="progressBar" class="progress-bar h-full bg-accent" style="width:8.33%"></div>
+    </div>
+
+    <!-- Top Bar -->
+    <header class="fixed top-0 left-0 right-0 z-40 h-16 flex items-center justify-between px-6 backdrop-blur-md bg-dark/70 border-b border-white/5">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-accent rounded-md flex items-center justify-center flex-shrink-0">
+                <span class="text-black font-bold text-sm">DI</span>
+            </div>
+            <div class="hide-mobile">
+                <span class="text-sm font-medium text-white/90">Digital Innovation Solutions</span>
+                <span class="text-xs text-white/40 ml-2 font-mono">SAC</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <span id="sectionLabel" class="section-label hide-mobile">PORTADA</span>
+            <span class="text-xs text-white/15">|</span>
+            <span id="slideCounter" class="text-xs font-mono text-white/30">01 / 12</span>
+            <a href="https://digitalinnovation.agency/" target="_blank" class="text-xs text-white/40 hover:text-accent transition-colors flex items-center gap-1">
+                <span class="hide-mobile">digitalinnovation.agency</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Fullscreen Image Viewer -->
+    <div id="fullscreenViewer" class="fullscreen-viewer">
+        <button class="close-btn" onclick="closeFullscreen()">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <img id="fullscreenImg" src="" alt="ERP Screenshot">
+    </div>
+
+    <!-- Slides Container -->
+    <main id="slidesContainer" class="relative w-full h-full">
+
+        <!-- ==================== SLIDE 0: PORTADA ==================== -->
+        <section class="slide active" data-slide="0" data-bg="Captura%20desde%202026-07-13%2022-04-51.png" data-title="PORTADA">
+            <div class="slide-bg" style="background-image:url('Captura%20desde%202026-07-13%2022-04-51.png')"></div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <div class="max-w-5xl mx-auto text-center">
+                    <div class="reveal-up">
+                        <div class="tag mx-auto mb-8">
+                            <i data-lucide="sparkles" class="w-3 h-3"></i>
+                            Transformamos ideas en realidad digital
+                        </div>
+                    </div>
+                    <h1 class="reveal-up d1 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[1.05] tracking-[-0.05em] mb-6">
+                        Gestión Educativa<br>
+                        <span class="text-accent accent-glow">sin Fricción.</span>
+                    </h1>
+                    <p class="reveal-up d2 text-base sm:text-lg text-white/50 max-w-2xl mx-auto mb-10 leading-relaxed">
+                        El ERP Inteligente para Colegios, Academias y Universidades.<br class="hide-mobile">
+                        Potenciado por Odoo 19 + Inteligencia Artificial.
+                    </p>
+                    <div class="reveal-up d3 flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button onclick="goToSlide(10)" class="cta-btn text-base px-8 py-4">
+                            Solicitar Demo Gratuita
+                            <i data-lucide="arrow-right" class="w-4 h-4 inline ml-2"></i>
+                        </button>
+                        <button onclick="goToSlide(1)" class="text-sm text-white/40 hover:text-white/70 transition-colors flex items-center gap-2 px-4 py-3">
+                            Conocer más
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="reveal-up d4 mt-16 flex items-center justify-center gap-8 text-xs text-white/25">
+                        <span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Cumple SUNAT</span>
+                        <span class="flex items-center gap-2"><i data-lucide="smartphone" class="w-3.5 h-3.5"></i> App Nativa</span>
+                        <span class="flex items-center gap-2"><i data-lucide="brain" class="w-3.5 h-3.5"></i> IA Integrada</span>
+                    </div>
+                </div>
+            </div>
+            <button class="bg-click-hint" onclick="openFullscreen('Captura%20desde%202026-07-13%2022-04-51.png')" title="Ver captura">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            </button>
+        </section>
+
+        <!-- ==================== SLIDE 1: EMPRESA ==================== -->
+        <section class="slide" data-slide="1" data-bg="Captura%20desde%202026-07-13%2022-05-18.png" data-title="EMPRESA">
+            <div class="slide-bg" style="background-image:url('Captura%20desde%202026-07-13%2022-05-18.png')"></div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <div class="max-w-5xl mx-auto w-full">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center desktop-grid">
+                        <div>
+                            <div class="tag mb-6 reveal-up">
+                                <i data-lucide="building-2" class="w-3 h-3"></i>
+                                Quiénes Somos
+                            </div>
+                            <h2 class="reveal-up d1 text-3xl sm:text-4xl font-semibold tracking-[-0.04em] mb-5">
+                                Digital Innovation<br><span class="text-accent">Solutions SAC</span>
+                            </h2>
+                            <p class="reveal-up d2 text-sm text-white/45 leading-relaxed mb-6">
+                                Somos un equipo apasionado por la tecnología con sede en <strong class="text-white/70">Lima, Perú</strong> y presencia en USA, Colombia y Venezuela. Combinamos <strong class="text-white/70">creatividad, ingeniería y estrategia</strong> para construir soluciones que generan impacto real en tu negocio.
+                            </p>
+                            <p class="reveal-up d3 text-sm text-white/45 leading-relaxed mb-6">
+                                Ayudamos a startups y empresas a digitalizar procesos, mejorar su presencia online y escalar operaciones — incluyendo implementaciones de <strong class="text-white/70">Odoo 19 con IA propia</strong>. Más de <strong class="text-white/70">50 clientes</strong> satisfechos y <strong class="text-white/70">150+ proyectos</strong> entregados nos respaldan.
+                            </p>
+                            <div class="reveal-up d4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <div class="glass-card p-4 text-center">
+                                    <div class="text-xl font-semibold text-accent stat-number">150+</div>
+                                    <div class="text-[10px] text-white/30 mt-1">Proyectos</div>
+                                </div>
+                                <div class="glass-card p-4 text-center">
+                                    <div class="text-xl font-semibold text-accent stat-number">50+</div>
+                                    <div class="text-[10px] text-white/30 mt-1">Clientes</div>
+                                </div>
+                                <div class="glass-card p-4 text-center">
+                                    <div class="text-xl font-semibold text-accent stat-number">5+</div>
+                                    <div class="text-[10px] text-white/30 mt-1">Años exp.</div>
+                                </div>
+                                <div class="glass-card p-4 text-center">
+                                    <div class="text-xl font-semibold text-accent stat-number">99%</div>
+                                    <div class="text-[10px] text-white/30 mt-1">Satisfacción</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="reveal-up d2 flex flex-col gap-4">
+                            <div class="glass-card p-6 flex items-start gap-4">
+                                <div class="icon-box"><i data-lucide="lightbulb" class="w-5 h-5 text-accent"></i></div>
+                                <div><h4 class="text-sm font-medium mb-1">Innovación</h4><p class="text-xs text-white/35">Siempre a la vanguardia tecnológica</p></div>
+                            </div>
+                            <div class="glass-card p-6 flex items-start gap-4">
+                                <div class="icon-box"><i data-lucide="shield" class="w-5 h-5 text-accent"></i></div>
+                                <div><h4 class="text-sm font-medium mb-1">Confianza</h4><p class="text-xs text-white/35">Calidad y seguridad garantizada</p></div>
+                            </div>
+                            <div class="glass-card p-6 flex items-start gap-4">
+                                <div class="icon-box"><i data-lucide="zap" class="w-5 h-5 text-accent"></i></div>
+                                <div><h4 class="text-sm font-medium mb-1">Agilidad</h4><p class="text-xs text-white/35">Entregas rápidas y precisas</p></div>
+                            </div>
+                            <div class="glass-card p-6 flex items-start gap-4">
+                                <div class="icon-box"><i data-lucide="headphones" class="w-5 h-5 text-accent"></i></div>
+                                <div><h4 class="text-sm font-medium mb-1">Soporte</h4><p class="text-xs text-white/35">Acompañamiento continuo</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="bg-click-hint" onclick="openFullscreen('Captura%20desde%202026-07-13%2022-05-18.png')" title="Ver captura">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            </button>
+        </section>
+
+        <!-- ==================== SLIDE 2: PROBLEMA ==================== -->
+        <section class="slide" data-slide="2" data-title="PROBLEMA">
+            <div class="slide-content">
+                <div class="max-w-5xl mx-auto w-full">
+                    <div class="text-center mb-12">
+                        <div class="tag mx-auto mb-6 reveal-up">
+                            <i data-lucide="alert-triangle" class="w-3 h-3"></i>
+                            La Realidad Actual
+                        </div>
+                        <h2 class="reveal-up d1 text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.04em]">
+                            ¿Su institución opera<br>en <span class="text-red-400">modo emergencia</span>?
+                        </h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 desktop-grid">
+                        <div class="glass-card p-7 reveal-up d2">
+                            <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-5">
+                                <i data-lucide="puzzle" class="w-5 h-5 text-red-400"></i>
+                            </div>
+                            <h3 class="text-lg font-medium mb-3">Sistemas Fragmentados</h3>
+                            <p class="text-sm text-white/45 leading-relaxed">Notas en un lado, pagos en otro, comunicación en WhatsApp. Datos dispersos sin conexión.</p>
+                        </div>
+                        <div class="glass-card p-7 reveal-up d3">
+                            <div class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mb-5">
+                                <i data-lucide="clock" class="w-5 h-5 text-orange-400"></i>
+                            </div>
+                            <h3 class="text-lg font-medium mb-3">Sobrecarga Administrativa</h3>
+                            <p class="text-sm text-white/45 leading-relaxed">Horas perdidas en tareas manuales, reportes desactualizados y procesos duplicados.</p>
+                        </div>
+                        <div class="glass-card p-7 reveal-up d4">
+                            <div class="w-12 h-12 rounded-xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center mb-5">
+                                <i data-lucide="unlink" class="w-5 h-5 text-yellow-400"></i>
+                            </div>
+                            <h3 class="text-lg font-medium mb-3">Desconexión Total</h3>
+                            <p class="text-sm text-white/45 leading-relaxed">Familias y alumnos desinformados, generando desconfianza, quejas y morosidad creciente.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 3: VISIÓN ==================== -->
+        <section class="slide" data-slide="3" data-title="VISIÓN">
+            <div class="slide-content">
+                <div class="max-w-4xl mx-auto text-center">
+                    <div class="reveal-up mb-8">
+                        <div class="w-20 h-20 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center mx-auto relative pulse-ring">
+                            <i data-lucide="zap" class="w-8 h-8 text-accent"></i>
+                        </div>
+                    </div>
+                    <h2 class="reveal-up d1 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold tracking-[-0.04em] leading-[1.1] mb-8">
+                        Una sola plataforma.<br>
+                        <span class="text-white/40">Cero límites.</span><br>
+                        <span class="text-accent accent-glow">100% Enfoque en la Educación.</span>
+                    </h2>
+                    <p class="reveal-up d2 text-base sm:text-lg text-white/40 max-w-xl mx-auto leading-relaxed">
+                        ¿Y si pudieran unificar toda la operativa de su institución en una sola plataforma inteligente que convierte datos en acciones?
+                    </p>
+                    <div class="reveal-up d3 mt-12">
+                        <div class="separator mx-auto"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 4: SOLUCIÓN ==================== -->
+        <section class="slide" data-slide="4" data-bg="Captura%20desde%202026-07-13%2022-05-47.png" data-title="SOLUCIÓN">
+            <div class="slide-bg" style="background-image:url('Captura%20desde%202026-07-13%2022-05-47.png')"></div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <div class="max-w-5xl mx-auto w-full">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center desktop-grid">
+                        <div>
+                            <div class="tag mb-6 reveal-up">
+                                <i data-lucide="rocket" class="w-3 h-3"></i>
+                                La Solución
+                            </div>
+                            <h2 class="reveal-up d1 text-3xl sm:text-4xl font-semibold tracking-[-0.04em] mb-5">
+                                ERP Educativo<br><span class="text-accent">Inteligente</span>
+                            </h2>
+                            <p class="reveal-up d2 text-sm text-white/45 leading-relaxed mb-6">
+                                No es un software genérico adaptado a la fuerza. Es una solución construida sobre la robustez de <strong class="text-white/70">Odoo 19</strong>, potenciada con modelos de <strong class="text-white/70">Inteligencia Artificial</strong> propios, diseñada específicamente para la realidad educativa peruana y latinoamericana.
+                            </p>
+                            <div class="reveal-up d3 flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-md bg-white/5 border border-white/8 text-xs text-white/50">Colegios</span>
+                                <span class="px-3 py-1.5 rounded-md bg-white/5 border border-white/8 text-xs text-white/50">Institutos</span>
+                                <span class="px-3 py-1.5 rounded-md bg-white/5 border border-white/8 text-xs text-white/50">Academias</span>
+                                <span class="px-3 py-1.5 rounded-md bg-white/5 border border-white/8 text-xs text-white/50">Universidades</span>
+                            </div>
+                        </div>
+                        <div class="reveal-up d2 flex justify-center">
+                            <div class="relative">
+                                <div class="w-[320px] sm:w-[380px] bg-[#0E1216] rounded-xl border border-white/10 overflow-hidden mockup-shadow float-anim">
+                                    <div class="h-8 bg-[#0A0D10] border-b border-white/5 flex items-center px-3 gap-1.5">
+                                        <div class="w-2 h-2 rounded-full bg-red-500/60"></div>
+                                        <div class="w-2 h-2 rounded-full bg-yellow-500/60"></div>
+                                        <div class="w-2 h-2 rounded-full bg-green-500/60"></div>
+                                        <div class="flex-1 mx-4 h-4 bg-white/5 rounded text-[8px] text-white/20 flex items-center px-2 font-mono">erp.digitalinnovation.agency</div>
+                                    </div>
+                                    <div class="p-4 space-y-3">
+                                        <div class="flex items-center gap-3 p-3 bg-white/[0.03] rounded-lg border border-white/5">
+                                            <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center"><i data-lucide="graduation-cap" class="w-4 h-4 text-accent"></i></div>
+                                            <div class="flex-1"><div class="text-[10px] text-white/30">Alumnos activos</div><div class="text-sm font-medium">2,847</div></div>
+                                            <div class="text-[10px] text-green-400">+12%</div>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <div class="p-3 bg-white/[0.03] rounded-lg border border-white/5">
+                                                <div class="text-[10px] text-white/30 mb-1">Asistencia hoy</div>
+                                                <div class="text-lg font-semibold text-accent">96.2%</div>
+                                            </div>
+                                            <div class="p-3 bg-white/[0.03] rounded-lg border border-white/5">
+                                                <div class="text-[10px] text-white/30 mb-1">Cobranza</div>
+                                                <div class="text-lg font-semibold text-green-400">91.8%</div>
+                                            </div>
+                                        </div>
+                                        <div class="p-3 bg-white/[0.03] rounded-lg border border-white/5">
+                                            <div class="text-[10px] text-white/30 mb-2">IA: Alerta de deserción</div>
+                                            <div class="flex items-center gap-2">
+                                                <div class="w-5 h-5 rounded-full bg-red-500/20 flex items-center justify-center"><i data-lucide="alert-circle" class="w-3 h-3 text-red-400"></i></div>
+                                                <span class="text-[11px] text-white/60">3 alumnos con riesgo alto — Se recomienda intervención</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="absolute -bottom-6 -right-8 w-[110px] bg-[#0E1216] rounded-xl border border-white/10 overflow-hidden mockup-shadow float-anim-delay">
+                                    <div class="h-5 bg-[#0A0D10] border-b border-white/5 flex items-center justify-center">
+                                        <div class="w-10 h-1 bg-white/10 rounded-full"></div>
+                                    </div>
+                                    <div class="p-2 space-y-2">
+                                        <div class="text-[7px] text-white/30 text-center">App Padres</div>
+                                        <div class="w-full h-12 bg-accent/5 rounded border border-accent/10 flex flex-col items-center justify-center">
+                                            <div class="text-[8px] text-accent font-medium">Notas Disponibles</div>
+                                            <div class="text-[16px] font-bold text-accent">A-</div>
+                                        </div>
+                                        <div class="w-full h-8 bg-white/[0.03] rounded border border-white/5 flex items-center px-2 gap-1">
+                                            <i data-lucide="credit-card" class="w-2.5 h-2.5 text-green-400"></i>
+                                            <span class="text-[7px] text-white/50">Pagar pensión</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="bg-click-hint" onclick="openFullscreen('Captura%20desde%202026-07-13%2022-05-47.png')" title="Ver captura">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            </button>
+        </section>
+
+        <!-- ==================== SLIDE 5: PILARES ==================== -->
+        <section class="slide" data-slide="5" data-title="FUNCIONALIDADES">
+            <div class="slide-content">
+                <div class="max-w-5xl mx-auto w-full">
+                    <div class="text-center mb-10">
+                        <div class="tag mx-auto mb-5 reveal-up">
+                            <i data-lucide="layers" class="w-3 h-3"></i>
+                            Funcionalidades Clave
+                        </div>
+                        <h2 class="reveal-up d1 text-3xl sm:text-4xl font-semibold tracking-[-0.04em]">
+                            Cuatro pilares que <span class="text-accent">transforman</span> todo
+                        </h2>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 desktop-grid">
+                        <div class="glass-card p-6 reveal-up d1 group">
+                            <div class="flex items-start gap-4">
+                                <div class="icon-box group-hover:bg-accent/15 transition-colors">
+                                    <i data-lucide="graduation-cap" class="w-5 h-5 text-accent"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-base mb-2">Gestión Académica Total</h3>
+                                    <p class="text-sm text-white/40 leading-relaxed">Matrículas, horarios, calificaciones y asistencia en tiempo real. Libretas digitales automáticas.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-6 reveal-up d2 group">
+                            <div class="flex items-start gap-4">
+                                <div class="icon-box group-hover:bg-accent/15 transition-colors">
+                                    <i data-lucide="receipt" class="w-5 h-5 text-accent"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-base mb-2">Finanzas y Cumplimiento</h3>
+                                    <p class="text-sm text-white/40 leading-relaxed">Facturación electrónica, integración con SUNAT (SIRE) y control de morosidad automatizado.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-6 reveal-up d3 group">
+                            <div class="flex items-start gap-4">
+                                <div class="icon-box group-hover:bg-accent/15 transition-colors">
+                                    <i data-lucide="message-circle" class="w-5 h-5 text-accent"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-base mb-2">Comunicación Unificada</h3>
+                                    <p class="text-sm text-white/40 leading-relaxed">App nativa para padres, alumnos y docentes. Notificaciones push reales, no cadenas de texto.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-6 reveal-up d4 group">
+                            <div class="flex items-start gap-4">
+                                <div class="icon-box group-hover:bg-accent/15 transition-colors">
+                                    <i data-lucide="brain" class="w-5 h-5 text-accent"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-base mb-2">IA Predictiva</h3>
+                                    <p class="text-sm text-white/40 leading-relaxed">Alertas de deserción, pronósticos de flujo de caja y automatización de tareas repetitivas.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 6: POR QUÉ NOSOTROS ==================== -->
+        <section class="slide" data-slide="6" data-bg="Captura%20desde%202026-07-13%2022-07-50.png" data-title="DIFERENCIAL">
+            <div class="slide-bg" style="background-image:url('Captura%20desde%202026-07-13%2022-07-50.png')"></div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <div class="max-w-5xl mx-auto w-full">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center desktop-grid">
+                        <div>
+                            <div class="tag mb-6 reveal-up">
+                                <i data-lucide="award" class="w-3 h-3"></i>
+                                Nuestro Diferencial
+                            </div>
+                            <h2 class="reveal-up d1 text-3xl sm:text-4xl font-semibold tracking-[-0.04em] mb-6">
+                                ¿Por qué <span class="text-accent">Digital Innovation</span>?
+                            </h2>
+                            <p class="reveal-up d2 text-sm text-white/40 leading-relaxed mb-8">
+                                No somos un proveedor de software más. Somos su socio de transformación digital. Combinamos creatividad, ingeniería y estrategia.
+                            </p>
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-4 reveal-up d2">
+                                    <div class="w-6 h-6 rounded-full bg-accent/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-medium mb-1">Especialistas en Odoo 19 + IA</h4>
+                                        <p class="text-xs text-white/35">No solo implementamos, innovamos sobre la plataforma.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4 reveal-up d3">
+                                    <div class="w-6 h-6 rounded-full bg-accent/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-medium mb-1">Conocimiento Local Profundo</h4>
+                                        <p class="text-xs text-white/35">Adaptado a SUNAT, Ministerio de Educación y normativa peruana.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4 reveal-up d4">
+                                    <div class="w-6 h-6 rounded-full bg-accent/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-medium mb-1">Escalabilidad Real</h4>
+                                        <p class="text-xs text-white/35">Desde un colegio pequeño hasta una red universitaria completa.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4 reveal-up d5">
+                                    <div class="w-6 h-6 rounded-full bg-accent/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-medium mb-1">Soporte Humano y Técnico</h4>
+                                        <p class="text-xs text-white/35">Acompañamiento real en cada etapa de la implementación.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="reveal-up d2 flex justify-center">
+                            <div class="relative w-[280px] sm:w-[320px]">
+                                <div class="glass-card p-8 text-center">
+                                    <div class="w-20 h-20 bg-accent rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-accent/20">
+                                        <span class="text-black font-bold text-2xl">DI</span>
+                                    </div>
+                                    <h3 class="text-lg font-semibold mb-1">Digital Innovation</h3>
+                                    <p class="text-xs text-white/30 mb-6 font-mono tracking-wider">SOLUTIONS SAC</p>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div class="p-3 bg-white/[0.03] rounded-lg">
+                                            <div class="text-xl font-semibold text-accent stat-number">50+</div>
+                                            <div class="text-[10px] text-white/30 mt-1">Proyectos</div>
+                                        </div>
+                                        <div class="p-3 bg-white/[0.03] rounded-lg">
+                                            <div class="text-xl font-semibold text-accent stat-number">99%</div>
+                                            <div class="text-[10px] text-white/30 mt-1">Uptime</div>
+                                        </div>
+                                        <div class="p-3 bg-white/[0.03] rounded-lg">
+                                            <div class="text-xl font-semibold text-accent stat-number">24/7</div>
+                                            <div class="text-[10px] text-white/30 mt-1">Soporte</div>
+                                        </div>
+                                        <div class="p-3 bg-white/[0.03] rounded-lg">
+                                            <div class="text-xl font-semibold text-accent stat-number">5★</div>
+                                            <div class="text-[10px] text-white/30 mt-1">Odoo Partner</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="bg-click-hint" onclick="openFullscreen('Captura%20desde%202026-07-13%2022-07-50.png')" title="Ver captura">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            </button>
+        </section>
+
+        <!-- ==================== SLIDE 7: ROI ==================== -->
+        <section class="slide" data-slide="7" data-title="ROI">
+            <div class="slide-content">
+                <div class="max-w-5xl mx-auto w-full">
+                    <div class="text-center mb-12">
+                        <div class="tag mx-auto mb-5 reveal-up">
+                            <i data-lucide="trending-up" class="w-3 h-3"></i>
+                            Retorno de Inversión
+                        </div>
+                        <h2 class="reveal-up d1 text-3xl sm:text-4xl font-semibold tracking-[-0.04em]">
+                            Resultados que <span class="text-accent">hablan solos</span>
+                        </h2>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8 desktop-grid">
+                        <div class="glass-card p-8 text-center reveal-up d1">
+                            <div class="text-5xl sm:text-6xl font-semibold text-accent mb-2 stat-number counter" data-target="40">0</div>
+                            <div class="text-sm text-white/30 font-medium">% menos</div>
+                            <div class="text-sm text-white/50 mt-1">tiempo administrativo</div>
+                            <div class="w-full h-1 bg-white/5 rounded mt-4 overflow-hidden">
+                                <div class="h-full bg-accent/60 rounded" style="width:0%" data-bar="40"></div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-8 text-center reveal-up d2">
+                            <div class="text-5xl sm:text-6xl font-semibold text-green-400 mb-2 stat-number counter" data-target="30">0</div>
+                            <div class="text-sm text-white/30 font-medium">% reducción</div>
+                            <div class="text-sm text-white/50 mt-1">morosidad escolar</div>
+                            <div class="w-full h-1 bg-white/5 rounded mt-4 overflow-hidden">
+                                <div class="h-full bg-green-400/60 rounded" style="width:0%" data-bar="30"></div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-8 text-center reveal-up d3">
+                            <div class="text-5xl sm:text-6xl font-semibold text-blue-400 mb-2 stat-number counter" data-target="95">0</div>
+                            <div class="text-sm text-white/30 font-medium">% satisfacción</div>
+                            <div class="text-sm text-white/50 mt-1">padres y docentes</div>
+                            <div class="w-full h-1 bg-white/5 rounded mt-4 overflow-hidden">
+                                <div class="h-full bg-blue-400/60 rounded" style="width:0%" data-bar="95"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="reveal-up d4 text-center text-sm text-white/35 max-w-lg mx-auto">
+                        Imaginen lo que su equipo podría lograr con ese tiempo y recursos recuperados. Esto no es solo tecnología; es transformación.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 8: TESTIMONIO ==================== -->
+        <section class="slide" data-slide="8" data-bg="Captura%20desde%202026-07-13%2022-08-10.png" data-title="TESTIMONIO">
+            <div class="slide-bg" style="background-image:url('Captura%20desde%202026-07-13%2022-08-10.png')"></div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <div class="max-w-4xl mx-auto text-center">
+                    <div class="reveal-up mb-8">
+                        <i data-lucide="quote" class="w-10 h-10 text-accent/30 mx-auto"></i>
+                    </div>
+                    <blockquote class="reveal-up d1 text-xl sm:text-2xl md:text-3xl font-light leading-relaxed tracking-[-0.02em] text-white/80 mb-10">
+                        "La implementación del ERP transformó nuestra gestión. Hoy tenemos <span class="text-accent font-medium">control total</span> y <span class="text-accent font-medium">transparencia en tiempo real</span>. Los padres están más conectados que nunca."
+                    </blockquote>
+                    <div class="reveal-up d2 flex items-center justify-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-white/10 border border-white/10 flex items-center justify-center">
+                            <i data-lucide="user" class="w-5 h-5 text-white/40"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-sm font-medium">Director de Institución Educativa</div>
+                            <div class="text-xs text-white/35">Cliente — Implementación 2024</div>
+                        </div>
+                    </div>
+                    <div class="reveal-up d3 mt-12 flex items-center justify-center gap-1">
+                        <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                        <span class="text-xs text-white/30 ml-2">Basado en evaluaciones post-implementación</span>
+                    </div>
+                </div>
+            </div>
+            <button class="bg-click-hint" onclick="openFullscreen('Captura%20desde%202026-07-13%2022-08-10.png')" title="Ver captura">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            </button>
+        </section>
+
+        <!-- ==================== SLIDE 9: VIDEO ==================== -->
+        <section class="slide" data-slide="9" data-bg="Captura%20desde%202026-07-13%2022-08-30.png" data-title="VIDEO">
+            <div class="slide-bg" style="background-image:url('Captura%20desde%202026-07-13%2022-08-30.png')"></div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <div class="max-w-4xl mx-auto w-full text-center">
+                    <div class="tag mx-auto mb-6 reveal-up">
+                        <i data-lucide="video" class="w-3 h-3"></i>
+                        Video de Presentación
+                    </div>
+                    <h2 class="reveal-up d1 text-3xl sm:text-4xl font-semibold tracking-[-0.04em] mb-5">
+                        Conoce el ERP en <span class="text-accent">acción</span>
+                    </h2>
+                    <p class="reveal-up d2 text-sm text-white/40 max-w-xl mx-auto mb-8">
+                        Mira cómo nuestro ERP Educativo transforma la gestión de instituciones educativas
+                    </p>
+                    <div class="reveal-up d3 video-wrapper max-w-2xl mx-auto">
+                        <video controls poster="Captura%20desde%202026-07-13%2022-04-51.png" preload="metadata">
+                            <source src="democolegios.mp4" type="video/mp4">
+                            Tu navegador no soporta video HTML5.
+                        </video>
+                    </div>
+                    <p class="reveal-up d4 text-xs text-white/30 mt-6">
+                        También puedes verlo en
+                        <a href="https://digitalinnovation.agency/" target="_blank" class="text-accent hover:underline">digitalinnovation.agency</a>
+                    </p>
+                </div>
+            </div>
+            <button class="bg-click-hint" onclick="openFullscreen('Captura%20desde%202026-07-13%2022-08-30.png')" title="Ver captura">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            </button>
+        </section>
+
+        <!-- ==================== SLIDE 10: CTA ==================== -->
+        <section class="slide" data-slide="10" data-bg="Captura%20desde%202026-07-13%2022-08-45.png" data-title="CONTACTO">
+            <div class="slide-bg" style="background-image:url('Captura%20desde%202026-07-13%2022-08-45.png')"></div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <div class="max-w-4xl mx-auto text-center">
+                    <div class="reveal-up">
+                        <div class="tag mx-auto mb-8">
+                            <i data-lucide="rocket" class="w-3 h-3"></i>
+                            Comience Hoy
+                        </div>
+                    </div>
+                    <h2 class="reveal-up d1 text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.04em] mb-6">
+                        Su transformación<br>comienza con <span class="text-accent accent-glow">un paso</span>
+                    </h2>
+                    <p class="reveal-up d2 text-sm sm:text-base text-white/45 max-w-xl mx-auto mb-10 leading-relaxed">
+                        No le pedimos que cambie todo hoy. Le invitamos a una demostración personalizada de 30 minutos donde veremos sus desafíos específicos y cómo nuestro ERP los resuelve.
+                    </p>
+                    <div class="reveal-up d3 flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                        <a href="https://digitalinnovation.agency/#contact" target="_blank" class="cta-btn text-base px-8 py-4 inline-flex items-center">
+                            <i data-lucide="calendar" class="w-4 h-4 inline mr-2"></i>
+                            Agendar Demo Gratuita
+                        </a>
+                        <a href="mailto:contacto@digitalinnovation.agency" class="text-sm text-white/40 hover:text-accent transition-colors flex items-center gap-2 px-4 py-3 border border-white/10 rounded-lg hover:border-accent/30">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            contacto@digitalinnovation.agency
+                        </a>
+                    </div>
+                    <div class="reveal-up d4 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto">
+                        <div class="glass-card p-4 text-center">
+                            <div class="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-2">
+                                <span class="text-accent font-bold text-sm font-mono">1</span>
+                            </div>
+                            <p class="text-xs text-white/50">Demo personalizada<br>(30 min)</p>
+                        </div>
+                        <div class="glass-card p-4 text-center">
+                            <div class="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-2">
+                                <span class="text-accent font-bold text-sm font-mono">2</span>
+                            </div>
+                            <p class="text-xs text-white/50">Evaluación gratuita<br>de procesos</p>
+                        </div>
+                        <div class="glass-card p-4 text-center">
+                            <div class="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-2">
+                                <span class="text-accent font-bold text-sm font-mono">3</span>
+                            </div>
+                            <p class="text-xs text-white/50">Plan de implementación<br>a medida</p>
+                        </div>
+                    </div>
+                    <div class="reveal-up d5 mt-8">
+                        <a href="https://digitalinnovation.agency/" target="_blank" class="text-xs text-white/25 hover:text-white/50 transition-colors">
+                            digitalinnovation.agency
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <button class="bg-click-hint" onclick="openFullscreen('Captura%20desde%202026-07-13%2022-08-45.png')" title="Ver captura">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            </button>
+        </section>
+
+        <!-- ==================== SLIDE 11: CIERRE ==================== -->
+        <section class="slide" data-slide="11" data-title="GRACIAS">
+            <div class="slide-content">
+                <div class="max-w-3xl mx-auto text-center">
+                    <div class="reveal-up mb-10">
+                        <div class="w-24 h-24 bg-accent rounded-2xl flex items-center justify-center mx-auto shadow-2xl shadow-accent/20">
+                            <span class="text-black font-bold text-4xl">DI</span>
+                        </div>
+                    </div>
+                    <h2 class="reveal-up d1 text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-white/80 mb-4">
+                        Digital Innovation Solutions SAC
+                    </h2>
+                    <p class="reveal-up d2 text-lg text-accent font-light mb-4">
+                        Impulsamos tu Transformación Digital.
+                    </p>
+                    <p class="reveal-up d3 text-sm text-white/35 max-w-md mx-auto mb-10 leading-relaxed">
+                        Transformamos ideas en soluciones digitales de alto impacto. Especialistas en Odoo 19 con IA propia, desarrollo web y apps móviles.
+                    </p>
+                    <div class="reveal-up d4 separator mx-auto mb-10"></div>
+                    <div class="reveal-up d5 flex flex-wrap items-center justify-center gap-6 text-sm text-white/30">
+                        <a href="https://digitalinnovation.agency/" target="_blank" class="hover:text-accent transition-colors flex items-center gap-2">
+                            <i data-lucide="globe" class="w-4 h-4"></i>
+                            <span class="hide-mobile">Web</span>
+                        </a>
+                        <a href="mailto:contacto@digitalinnovation.agency" class="hover:text-accent transition-colors flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <span class="hide-mobile">Email</span>
+                        </a>
+                        <a href="https://wa.me/51900485113" target="_blank" class="hover:text-accent transition-colors flex items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            <span class="hide-mobile">WhatsApp</span>
+                        </a>
+                        <a href="https://digitalinnovation.agency/blog" target="_blank" class="hover:text-accent transition-colors flex items-center gap-2">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                            <span class="hide-mobile">Blog</span>
+                        </a>
+                    </div>
+                    <div class="reveal-up d6 mt-10 flex items-center justify-center gap-3 text-xs text-white/15">
+                        <span>Lima, Perú</span>
+                        <span class="w-1 h-1 rounded-full bg-white/20"></span>
+                        <span>+51 900 485 113</span>
+                        <span class="w-1 h-1 rounded-full bg-white/20"></span>
+                        <span>info@digitalinnovation.agency</span>
+                    </div>
+                    <p class="reveal-up d7 text-xs text-white/15 mt-12 font-mono tracking-wider">¡GRACIAS!</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Navigation Controls -->
+    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-4">
+        <button id="prevBtn" class="nav-arrow" disabled onclick="prevSlide()">
+            <i data-lucide="chevron-up" class="w-5 h-5"></i>
+        </button>
+        <div class="step-nav" id="stepNav"></div>
+        <button id="nextBtn" class="nav-arrow" onclick="nextSlide()">
+            <i data-lucide="chevron-down" class="w-5 h-5"></i>
+        </button>
+    </div>
+
+    <!-- Keyboard hint -->
+    <div id="keyHint" class="fixed bottom-6 right-6 z-50 text-[10px] text-white/15 font-mono flex items-center gap-2 transition-opacity duration-500">
+        <span class="px-1.5 py-0.5 border border-white/10 rounded text-[9px]">↑</span>
+        <span class="px-1.5 py-0.5 border border-white/10 rounded text-[9px]">↓</span>
+        <span>navegar</span>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const totalSlides = 12;
+        let currentSlide = 0;
+        let isAnimating = false;
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+        const slideCounter = document.getElementById('slideCounter');
+        const sectionLabel = document.getElementById('sectionLabel');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const stepNav = document.getElementById('stepNav');
+        const keyHint = document.getElementById('keyHint');
+        const fullscreenViewer = document.getElementById('fullscreenViewer');
+        const fullscreenImg = document.getElementById('fullscreenImg');
+
+        const slideTitles = [
+            'PORTADA', 'EMPRESA', 'PROBLEMA', 'VISIÓN',
+            'SOLUCIÓN', 'FUNCIONALIDADES', 'DIFERENCIAL', 'ROI',
+            'TESTIMONIO', 'VIDEO', 'CONTACTO', 'GRACIAS'
+        ];
+
+        // Create step indicators
+        for (let i = 0; i < totalSlides; i++) {
+            const step = document.createElement('button');
+            step.className = 'step' + (i === 0 ? ' active' : '');
+            step.setAttribute('aria-label', `Ir a sección ${i + 1}: ${slideTitles[i]}`);
+            step.onclick = () => goToSlide(i);
+
+            const label = document.createElement('span');
+            label.className = 'step-label';
+            label.textContent = slideTitles[i];
+            step.appendChild(label);
+
+            stepNav.appendChild(step);
+        }
+
+        function updateUI() {
+            const pct = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = pct + '%';
+            slideCounter.textContent = String(currentSlide + 1).padStart(2, '0') + ' / ' + String(totalSlides).padStart(2, '0');
+            sectionLabel.textContent = slideTitles[currentSlide];
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+
+            stepNav.querySelectorAll('.step').forEach((step, i) => {
+                step.classList.remove('active', 'done');
+                if (i === currentSlide) step.classList.add('active');
+                else if (i < currentSlide) step.classList.add('done');
+            });
+        }
+
+        function goToSlide(index) {
+            if (isAnimating || index === currentSlide || index < 0 || index >= totalSlides) return;
+            isAnimating = true;
+            const direction = index > currentSlide ? 1 : -1;
+            const prev = slides[currentSlide];
+            const next = slides[index];
+            prev.classList.remove('active');
+            prev.classList.add(direction > 0 ? 'prev' : '');
+            prev.style.transform = direction > 0 ? 'translateY(-40px) scale(0.97)' : 'translateY(40px) scale(0.97)';
+            prev.style.opacity = '0';
+            next.style.transition = 'none';
+            next.style.transform = direction > 0 ? 'translateY(40px) scale(0.97)' : 'translateY(-40px) scale(0.97)';
+            next.style.opacity = '0';
+            void next.offsetWidth;
+            next.style.transition = '';
+            next.classList.add('active');
+            next.style.transform = '';
+            next.style.opacity = '';
+            currentSlide = index;
+            updateUI();
+            if (currentSlide === 7) {
+                animateCounters();
+                animateBars();
+            }
+            setTimeout(() => {
+                prev.classList.remove('prev');
+                prev.style.transform = '';
+                prev.style.opacity = '';
+                isAnimating = false;
+            }, 750);
+        }
+
+        function nextSlide() { goToSlide(currentSlide + 1); }
+        function prevSlide() { goToSlide(currentSlide - 1); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault(); nextSlide();
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                e.preventDefault(); prevSlide();
+            } else if (e.key === 'Home') {
+                e.preventDefault(); goToSlide(0);
+            } else if (e.key === 'End') {
+                e.preventDefault(); goToSlide(totalSlides - 1);
+            } else if (e.key === 'Escape' && fullscreenViewer.classList.contains('active')) {
+                closeFullscreen();
+            }
+        });
+
+        let wheelTimeout;
+        document.addEventListener('wheel', (e) => {
+            if (fullscreenViewer.classList.contains('active')) return;
+            e.preventDefault();
+            clearTimeout(wheelTimeout);
+            wheelTimeout = setTimeout(() => {
+                if (e.deltaY > 30) nextSlide();
+                else if (e.deltaY < -30) prevSlide();
+            }, 50);
+        }, { passive: false });
+
+        let touchStartY = 0;
+        document.addEventListener('touchstart', (e) => {
+            if (fullscreenViewer.classList.contains('active')) return;
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        document.addEventListener('touchend', (e) => {
+            if (fullscreenViewer.classList.contains('active')) return;
+            const diff = touchStartY - e.changedTouches[0].clientY;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) nextSlide();
+                else prevSlide();
+            }
+        }, { passive: true });
+
+        function animateCounters() {
+            document.querySelectorAll('.counter').forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                let current = 0;
+                const increment = target / 40;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    counter.textContent = Math.round(current);
+                }, 30);
+            });
+        }
+
+        function animateBars() {
+            document.querySelectorAll('[data-bar]').forEach(bar => {
+                const target = bar.dataset.bar;
+                setTimeout(() => {
+                    bar.style.transition = 'width 1.2s cubic-bezier(0.16,1,0.3,1)';
+                    bar.style.width = target + '%';
+                }, 300);
+            });
+        }
+
+        function openFullscreen(src) {
+            fullscreenImg.src = decodeURIComponent(src);
+            fullscreenViewer.classList.add('active');
+        }
+
+        function closeFullscreen() {
+            fullscreenViewer.classList.remove('active');
+        }
+
+        let hintHidden = false;
+        function hideHint() {
+            if (!hintHidden) {
+                hintHidden = true;
+                keyHint.style.opacity = '0';
+                setTimeout(() => keyHint.style.display = 'none', 500);
+            }
+        }
+        document.addEventListener('keydown', hideHint, { once: true });
+        document.addEventListener('wheel', hideHint, { once: true });
+        document.addEventListener('touchstart', hideHint, { once: true });
+
+        updateUI();
+    </script>
+</body>
+</html>
