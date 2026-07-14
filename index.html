@@ -37,6 +37,9 @@
         .slide.prev {
             opacity: 0; transform: translateY(-40px) scale(0.97);
         }
+        .slide.exit {
+            z-index: 20; pointer-events: auto;
+        }
 
         .slide-bg {
             position: absolute; inset: 0;
@@ -46,6 +49,13 @@
             pointer-events: none;
         }
         .slide.active .slide-bg { opacity: 0.15; }
+
+        /* Fotos de colegio — fondo claramente visible */
+        .slide-bg.photo { opacity: 0.5; filter: saturate(0.95); }
+        .slide.active .slide-bg.photo { opacity: 0.55; }
+        .slide-overlay.photo {
+            background: linear-gradient(180deg, rgba(5,8,10,0.55) 0%, rgba(5,8,10,0.4) 35%, rgba(5,8,10,0.82) 100%);
+        }
 
         .slide-overlay {
             position: absolute; inset: 0;
@@ -383,7 +393,7 @@
                     </h1>
                     <p class="reveal-up d2 text-base sm:text-lg text-white/50 max-w-2xl mx-auto mb-10 leading-relaxed">
                         El ERP Inteligente para Colegios, Academias y Universidades.<br class="hide-mobile">
-                        Potenciado por Odoo 19 + Inteligencia Artificial.
+                        Potenciado por Digital School ERP + Inteligencia Artificial.
                     </p>
                     <div class="reveal-up d3 flex flex-col sm:flex-row items-center justify-center gap-4">
                         <button onclick="goToSlide(10)" class="cta-btn text-base px-8 py-4">
@@ -426,7 +436,7 @@
                                 Somos un equipo apasionado por la tecnología con sede en <strong class="text-white/70">Lima, Perú</strong> y presencia en USA, Colombia y Venezuela. Combinamos <strong class="text-white/70">creatividad, ingeniería y estrategia</strong> para construir soluciones que generan impacto real en tu negocio.
                             </p>
                             <p class="reveal-up d3 text-sm text-white/45 leading-relaxed mb-6">
-                                Ayudamos a startups y empresas a digitalizar procesos, mejorar su presencia online y escalar operaciones — incluyendo implementaciones de <strong class="text-white/70">Odoo 19 con IA propia</strong>. Más de <strong class="text-white/70">50 clientes</strong> satisfechos y <strong class="text-white/70">150+ proyectos</strong> entregados nos respaldan.
+                                Ayudamos a startups y empresas a digitalizar procesos, mejorar su presencia online y escalar operaciones — incluyendo implementaciones de <strong class="text-white/70">Digital School ERP con IA propia</strong>. Más de <strong class="text-white/70">50 clientes</strong> satisfechos y <strong class="text-white/70">150+ proyectos</strong> entregados nos respaldan.
                             </p>
                             <div class="reveal-up d4 grid grid-cols-2 sm:grid-cols-4 gap-3">
                                 <div class="glass-card p-4 text-center">
@@ -474,7 +484,9 @@
         </section>
 
         <!-- ==================== SLIDE 2: PROBLEMA ==================== -->
-        <section class="slide" data-slide="2" data-title="PROBLEMA">
+        <section class="slide" data-slide="2" data-bg="colegio-pasillo.jpg" data-title="PROBLEMA">
+            <div class="slide-bg photo" style="background-image:url('colegio-pasillo.jpg')"></div>
+            <div class="slide-overlay photo"></div>
             <div class="slide-content">
                 <div class="max-w-5xl mx-auto w-full">
                     <div class="text-center mb-12">
@@ -511,10 +523,15 @@
                     </div>
                 </div>
             </div>
+            <button class="bg-click-hint" onclick="openFullscreen('colegio-pasillo.jpg')" title="Ver imagen">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            </button>
         </section>
 
         <!-- ==================== SLIDE 3: VISIÓN ==================== -->
-        <section class="slide" data-slide="3" data-title="VISIÓN">
+        <section class="slide" data-slide="3" data-bg="colegio-alumnos.jpg" data-title="VISIÓN">
+            <div class="slide-bg photo" style="background-image:url('colegio-alumnos.jpg')"></div>
+            <div class="slide-overlay photo"></div>
             <div class="slide-content">
                 <div class="max-w-4xl mx-auto text-center">
                     <div class="reveal-up mb-8">
@@ -535,6 +552,9 @@
                     </div>
                 </div>
             </div>
+            <button class="bg-click-hint" onclick="openFullscreen('colegio-alumnos.jpg')" title="Ver imagen">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            </button>
         </section>
 
         <!-- ==================== SLIDE 4: SOLUCIÓN ==================== -->
@@ -553,7 +573,7 @@
                                 ERP Educativo<br><span class="text-accent">Inteligente</span>
                             </h2>
                             <p class="reveal-up d2 text-sm text-white/45 leading-relaxed mb-6">
-                                No es un software genérico adaptado a la fuerza. Es una solución construida sobre la robustez de <strong class="text-white/70">Odoo 19</strong>, potenciada con modelos de <strong class="text-white/70">Inteligencia Artificial</strong> propios, diseñada específicamente para la realidad educativa peruana y latinoamericana.
+                                No es un software genérico adaptado a la fuerza. Es una solución construida sobre la robustez de <strong class="text-white/70">Digital School ERP</strong>, potenciada con modelos de <strong class="text-white/70">Inteligencia Artificial</strong> propios, diseñada específicamente para la realidad educativa peruana y latinoamericana.
                             </p>
                             <div class="reveal-up d3 flex flex-wrap gap-2">
                                 <span class="px-3 py-1.5 rounded-md bg-white/5 border border-white/8 text-xs text-white/50">Colegios</span>
@@ -623,7 +643,9 @@
         </section>
 
         <!-- ==================== SLIDE 5: PILARES ==================== -->
-        <section class="slide" data-slide="5" data-title="FUNCIONALIDADES">
+        <section class="slide" data-slide="5" data-bg="colegio-pasillo-mixto.jpg" data-title="FUNCIONALIDADES">
+            <div class="slide-bg photo" style="background-image:url('colegio-pasillo-mixto.jpg')"></div>
+            <div class="slide-overlay photo"></div>
             <div class="slide-content">
                 <div class="max-w-5xl mx-auto w-full">
                     <div class="text-center mb-10">
@@ -683,6 +705,9 @@
                     </div>
                 </div>
             </div>
+            <button class="bg-click-hint" onclick="openFullscreen('colegio-pasillo-mixto.jpg')" title="Ver imagen">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            </button>
         </section>
 
         <!-- ==================== SLIDE 6: POR QUÉ NOSOTROS ==================== -->
@@ -709,7 +734,7 @@
                                         <i data-lucide="check" class="w-3.5 h-3.5 text-accent"></i>
                                     </div>
                                     <div>
-                                        <h4 class="text-sm font-medium mb-1">Especialistas en Odoo 19 + IA</h4>
+                                        <h4 class="text-sm font-medium mb-1">Especialistas en Digital School ERP + IA</h4>
                                         <p class="text-xs text-white/35">No solo implementamos, innovamos sobre la plataforma.</p>
                                     </div>
                                 </div>
@@ -765,7 +790,7 @@
                                         </div>
                                         <div class="p-3 bg-white/[0.03] rounded-lg">
                                             <div class="text-xl font-semibold text-accent stat-number">5★</div>
-                                            <div class="text-[10px] text-white/30 mt-1">Odoo Partner</div>
+                                            <div class="text-[10px] text-white/30 mt-1">Partner Certificado</div>
                                         </div>
                                     </div>
                                 </div>
@@ -780,7 +805,9 @@
         </section>
 
         <!-- ==================== SLIDE 7: ROI ==================== -->
-        <section class="slide" data-slide="7" data-title="ROI">
+        <section class="slide" data-slide="7" data-bg="colegio-fachada.jpg" data-title="ROI">
+            <div class="slide-bg photo" style="background-image:url('colegio-fachada.jpg')"></div>
+            <div class="slide-overlay photo"></div>
             <div class="slide-content">
                 <div class="max-w-5xl mx-auto w-full">
                     <div class="text-center mb-12">
@@ -823,6 +850,9 @@
                     </p>
                 </div>
             </div>
+            <button class="bg-click-hint" onclick="openFullscreen('colegio-fachada.jpg')" title="Ver imagen">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            </button>
         </section>
 
         <!-- ==================== SLIDE 8: TESTIMONIO ==================== -->
@@ -955,7 +985,9 @@
         </section>
 
         <!-- ==================== SLIDE 11: CIERRE ==================== -->
-        <section class="slide" data-slide="11" data-title="GRACIAS">
+        <section class="slide" data-slide="11" data-bg="colegio-fachada.jpg" data-title="GRACIAS">
+            <div class="slide-bg photo" style="background-image:url('colegio-fachada.jpg')"></div>
+            <div class="slide-overlay photo"></div>
             <div class="slide-content">
                 <div class="max-w-3xl mx-auto text-center">
                     <div class="reveal-up mb-10">
@@ -970,7 +1002,7 @@
                         Impulsamos tu Transformación Digital.
                     </p>
                     <p class="reveal-up d3 text-sm text-white/35 max-w-md mx-auto mb-10 leading-relaxed">
-                        Transformamos ideas en soluciones digitales de alto impacto. Especialistas en Odoo 19 con IA propia, desarrollo web y apps móviles.
+                        Transformamos ideas en soluciones digitales de alto impacto. Especialistas en Digital School ERP con IA propia, desarrollo web y apps móviles.
                     </p>
                     <div class="reveal-up d4 separator mx-auto mb-10"></div>
                     <div class="reveal-up d5 flex flex-wrap items-center justify-center gap-6 text-sm text-white/30">
@@ -1001,6 +1033,9 @@
                     <p class="reveal-up d7 text-xs text-white/15 mt-12 font-mono tracking-wider">¡GRACIAS!</p>
                 </div>
             </div>
+            <button class="bg-click-hint" onclick="openFullscreen('colegio-fachada.jpg')" title="Ver imagen">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            </button>
         </section>
 
     </main>
@@ -1079,33 +1114,57 @@
         function goToSlide(index) {
             if (isAnimating || index === currentSlide || index < 0 || index >= totalSlides) return;
             isAnimating = true;
+
             const direction = index > currentSlide ? 1 : -1;
-            const prev = slides[currentSlide];
-            const next = slides[index];
-            prev.classList.remove('active');
-            prev.classList.add(direction > 0 ? 'prev' : '');
-            prev.style.transform = direction > 0 ? 'translateY(-40px) scale(0.97)' : 'translateY(40px) scale(0.97)';
-            prev.style.opacity = '0';
-            next.style.transition = 'none';
-            next.style.transform = direction > 0 ? 'translateY(40px) scale(0.97)' : 'translateY(-40px) scale(0.97)';
-            next.style.opacity = '0';
-            void next.offsetWidth;
-            next.style.transition = '';
-            next.classList.add('active');
-            next.style.transform = '';
-            next.style.opacity = '';
-            currentSlide = index;
+            const out = currentSlide;
+            const next = index;
+
+            // 1. Reset: limpiar residuos de transiciones anteriores
+            slides.forEach(s => {
+                s.style.transform = '';
+                s.style.opacity = '';
+                s.style.transition = '';
+                s.style.zIndex = '';
+                s.classList.remove('exit', 'prev');
+            });
+
+            // 2. Garantizar que la target no tenga active (se lo pondremos después)
+            slides[next].classList.remove('active');
+
+            // 3. Slide de salida: se va con z-index superior + dirección
+            slides[out].classList.add('exit'); // siempre al frente (z-index:20)
+            if (direction > 0) {
+                slides[out].classList.add('prev'); // sale hacia ARRIBA (-40px)
+            } else {
+                slides[out].classList.remove('active'); // sale hacia ABAJO (default 40px)
+            }
+
+            // 4. Slide entrante: posicionar sin transición, luego activar
+            const entryY = direction > 0 ? '40px' : '-40px';
+            slides[next].style.transition = 'none';
+            slides[next].style.transform = `translateY(${entryY}) scale(0.97)`;
+            slides[next].style.opacity = '0';
+
+            void slides[next].offsetWidth;
+
+            slides[next].style.transition = '';
+            slides[next].classList.add('active');
+            slides[next].style.transform = '';
+            slides[next].style.opacity = '';
+
+            currentSlide = next;
             updateUI();
+
             if (currentSlide === 7) {
                 animateCounters();
                 animateBars();
             }
+
+            // 5. Limpiar la slide saliente después de la animación
             setTimeout(() => {
-                prev.classList.remove('prev');
-                prev.style.transform = '';
-                prev.style.opacity = '';
+                slides[out].classList.remove('exit', 'prev', 'active');
                 isAnimating = false;
-            }, 750);
+            }, 800);
         }
 
         function nextSlide() { goToSlide(currentSlide + 1); }
